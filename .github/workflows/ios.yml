@@ -1,0 +1,37 @@
+name: iOS System Lab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Show available schemes
+        run: xcodebuild -list -project iOSSystemLab.xcodeproj
+
+      - name: Build and run tests
+        run: |
+          xcodebuild test \
+            -project iOSSystemLab.xcodeproj \
+            -scheme iOSSystemLab \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            CODE_SIGNING_ALLOWED=NO
