@@ -21,7 +21,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mohajmj.iossystemlab
-        PRODUCT_NAME: iOS System Lab
         INFOPLIST_KEY_CFBundleDisplayName: iOS System Lab
         INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
 
