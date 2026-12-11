@@ -35,3 +35,13 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mohajmj.iossystemlab.tests
+schemes:
+  iOSSystemLab:
+    build:
+      targets:
+        iOSSystemLab: all
+        iOSSystemLabTests: [test]
+    test:
+      config: Debug
+      targets:
+        - iOSSystemLabTests
