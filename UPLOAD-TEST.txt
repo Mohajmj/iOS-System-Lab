@@ -1,0 +1,3 @@
+iOS-System-Lab upload test
+This file is a temporary test of uploading a prepared file from iPhone Safari.
+It can be deleted after the upload workflow is verified.
